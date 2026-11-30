@@ -29,8 +29,10 @@ if(typeof document!=='undefined'){
   $('rbn-predictions').replaceChildren();
   const next=nextRbnWindow();
   $('rbn-window').textContent=ready?`Next half-hour: ${next.toISOString().slice(11,16)} UTC · North American receiving network`:'';
-  if(ready){for(const band of RBN_BANDS){
-   const p=rbnProbability(model,band,next);const button=node('button',undefined,'rbn-band');button.type='button';button.setAttribute('aria-label',`Inspect ${band} in Bands`);button.append(node('span',band),node('strong',p>.95?'>95%':p<.05?'<5%':`${Math.round(p*20)*5}%`));button.onclick=()=>window.showRadioBand?.(band);$('rbn-predictions').append(button);
+  if(ready){
+   const bandsByProb=[...RBN_BANDS].map(b=>({band:b,p:rbnProbability(model,b,next)})).sort((a,b)=>b.p-a.p);
+   const note=node('p','Ranked by estimated CW activity level.','rbn-rank-note');$('rbn-predictions').append(note);
+   for(const {band,p} of bandsByProb){const button=node('button',undefined,'rbn-band');button.type='button';button.setAttribute('aria-label',`Inspect ${band} in Bands`);button.append(node('span',band),node('strong',p>.95?'>95%':p<.05?'<5%':`${Math.round(p*20)*5}%`));button.onclick=()=>window.showRadioBand?.(band);$('rbn-predictions').append(button);
   }}
   $('rbn-target').textContent=model.target+'. These percentages describe network reporting activity, not your chance of making a contact.';
   $('rbn-scope').textContent=model.caveat;
