@@ -1,6 +1,8 @@
 // The static app remains usable without the optional local archive service.
 const $=id=>document.getElementById(id);
-const apiBase=location.port==='8000'&&['localhost','127.0.0.1'].includes(location.hostname)?`http://${location.hostname}:8001`:'';
+const isLocalDev=location.port==='8000'&&['localhost','127.0.0.1'].includes(location.hostname);
+if(!isLocalDev)$('archive-tools').hidden=true;
+const apiBase=isLocalDev?`http://${location.hostname}:8001`:'';
 let cursor=null,filters={},busy=false;
 function cell(text){const td=document.createElement('td');td.textContent=text;return td;}
 async function query(append=false){
