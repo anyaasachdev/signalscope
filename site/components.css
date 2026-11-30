@@ -1,0 +1,84 @@
+/* A shared component layer: restrained geometry, clear state, consistent spacing.
+   References: 21st.dev animated tabs, toggle group, accordion and dialog patterns.
+   These are native-DOM implementations, not React packages. */
+:root { --ui-line:#e4e6eb; --ui-soft:#f6f7fa; --ui-radius:9px; --ui-blue-soft:#eef3ff; }
+.site-header { border-bottom:1px solid var(--ui-line); }.brand-name { letter-spacing:-1px; }
+.tab-rail { border-bottom:1px solid var(--ui-line); height:50px; align-items:center; gap:12px; }
+.tab-btn { position:relative; z-index:1; height:34px; padding:8px 13px; border:0; border-radius:7px; font-size:12px; }
+.tab-btn:hover { color:#202020; background:#f7f8fa; }.tab-btn.active { color:var(--blue); border:0; background:transparent; font-weight:600; }
+.tab-rail.has-moving-ink::after { z-index:0; top:8px; bottom:8px; height:auto; border-radius:7px; background:var(--ui-blue-soft); box-shadow:inset 0 0 0 1px #dce5fc; }
+.observation-bar { border-color:var(--ui-line); }.cond-strip { border-color:var(--ui-line); }.cond-item { border-color:var(--ui-line); }.cond-item .cond-eye { font:11px var(--body); color:#6b7280; }
+.pane-title,.board-heading .pane-title { font-size:42px; letter-spacing:-1.6px; }
+.pane-hdr { padding-block:30px 26px; }
+.oval-link,.dialog-actions button,.search-row button,.about-cta { border-radius:7px; border-color:#d4d7de; transition:background .16s,box-shadow .16s,translate .16s; }
+.oval-link:hover:not(:disabled),.dialog-actions button:hover,.search-row button:hover { translate:0 -1px; box-shadow:0 3px 8px #1e293b14; }
+.oval-link:active:not(:disabled),.dialog-actions button:active,.search-row button:active { translate:0 0; box-shadow:none; }
+#contact-add,.dialog-actions button.primary { border-color:var(--blue); background:var(--blue); box-shadow:0 1px 2px #214acb20; }
+#contact-add:hover,.dialog-actions button.primary:hover { background:#173aa4; }
+.tab-pane input:not([type="checkbox"]),.tab-pane select,dialog input,dialog select,dialog textarea { border-radius:7px; border-color:#d7dbe3; box-shadow:0 1px 2px #20202005; }
+.tab-pane input:focus,.tab-pane select:focus,dialog input:focus,dialog select:focus,dialog textarea:focus { border-color:var(--blue); outline:2px solid #214acb1a; outline-offset:1px; }
+#roof-band { border-radius:0; box-shadow:none; }.roof-tuner { border-radius:2px; }
+.log-table thead { background:#fafbfc; }.log-table thead th { border-color:var(--ui-line); color:#767c87; }.log-table td { border-color:#edf0f4; }
+.log-table .band-pill { display:inline-block; padding:2px 5px; background:#f0f2f6; color:#414955; border-radius:4px; }
+.log-table td .spot-pin { border-radius:4px; padding:3px 4px; }.map-toolbar,.ring-controls,#legend { border-color:var(--ui-line); }
+.band-cards { gap:10px; }
+.band-card:nth-child(n) { border:1px solid var(--ui-line); border-radius:10px; padding:18px 14px; transition:background .18s,box-shadow .18s,translate .18s; }
+.band-card:hover { translate:0 -2px; box-shadow:0 4px 12px #20202008; }.band-card[aria-pressed="true"] { border-color:#b9c9f8; background:var(--ui-blue-soft); }
+.heatmap-panel { border:1px solid var(--ui-line); border-radius:12px; padding:23px; }.heat-note { padding-bottom:0; }.heat-cell { border-radius:3px; }
+.panel-heading h2 { font-size:20px; }
+/* Explicit series switches replace Chart.js's crossed-out hidden legend labels. */
+.series-toggles { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 22px; }
+.series-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:34px; padding:7px 11px; border:1px solid var(--ui-line); border-radius:7px; color:#6b7280; background:white; font:12px var(--body); cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+.series-toggle[aria-pressed="true"] { color:#202020; border-color:#b4c6f9; background:#eef3ff; }.series-toggle:hover { border-color:#a8b2c4; }
+.series-dot { width:7px; height:7px; flex-shrink:0; border-radius:50%; background:var(--series-color,#202020); opacity:.4; }.series-toggle[aria-pressed="true"] .series-dot { opacity:1; }
+.series-check { width:10px; font:11px var(--mono); color:#8991a1; }.series-toggle[aria-pressed="true"] .series-check { color:var(--blue); }
+.chart-container { padding-top:18px; border-top:1px solid var(--ui-line); height:clamp(240px,42vh,380px); }
+/* Shared expanding rows on the guide and About page. */
+details.guide-card { border:1px solid var(--ui-line); border-radius:9px; margin:0 0 12px; padding:0; overflow:hidden; }
+details.guide-card>summary,.about-note>summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; margin:0; padding:17px 18px; font:600 13px var(--body); cursor:pointer; }
+details.guide-card>summary::-webkit-details-marker,.about-note>summary::-webkit-details-marker { display:none; }
+details.guide-card>summary::after,.about-note>summary::after { content:'+'; color:#7a8392; font:20px/1 var(--body); font-weight:400; transition:rotate .2s; }
+details.guide-card[open]>summary::after,.about-note[open]>summary::after { rotate:45deg; }
+.accordion-body { padding:0 18px 18px; }.accordion-body>:first-child { margin-top:0; }
+.guide-card[open]>.accordion-body { animation:none; }.source-times { overflow-wrap:anywhere; }
+.recommendation,.station-card { border-top-color:var(--ui-line); }.recommendation { border-top-width:1px; }.station-card { border-top-width:1px; }
+.contact-card { border-radius:9px; border-color:#cfd5e1; }.contact-card h3 { font-size:30px; }.card-actions { padding-top:14px; border-top:1px solid var(--ui-line); }
+/* New desk art anchors the radio; the skyline remains a separate distant layer. */
+.roof-workbench { position:absolute; left:7%; top:49%; width:60%; height:auto; z-index:1; pointer-events:none; }
+.radio-object { left:13%; top:33%; width:30%; height:39%; z-index:3; }
+.live-scrap { left:78%; top:31%; width:200px; }
+.roof-tuner { left:47%; top:43%; width:160px; }
+.roof-pigeon { left:83%; top:75%; width:70px; height:70px; }
+.zine-rooftops { left:24%; width:76%; height:41%; bottom:0; z-index:0; object-position:center bottom; }
+.scene-controls { border-color:var(--ui-line); }.corner-tabs { background:#f6f7f9; border:1px solid #eceef2; border-radius:9px; padding:3px; gap:3px; }.corner-tabs button { padding:8px 14px; border:0; border-radius:6px; color:#777; }.corner-tabs button[aria-selected="true"] { background:white; box-shadow:0 1px 4px #20202012; color:#202020; }
+/* About uses the same restrained editorial hierarchy as the reference layouts. */
+.about-edition { font:10px var(--mono); color:#9aa0aa; letter-spacing:.4px; }
+.about-intro { display:grid; grid-template-columns:1.1fr 1fr; gap:65px; align-items:center; padding:12px 0 44px; }
+.about-art { position:relative; height:280px; margin:0; }.about-bench { position:absolute; bottom:0; left:0; width:100%; }.about-radio { position:absolute; top:4%; left:16%; width:60%; transform:rotate(-6deg); z-index:1; }
+.about-copy h3 { font:750 36px/1.05 var(--body); letter-spacing:-1.3px; margin:0 0 20px; }.about-copy p { font:15px/1.8 var(--body); color:#697080; max-width:44ch; }
+.about-cta { display:inline-flex; align-items:center; gap:32px; min-height:40px; padding:11px 15px; margin-top:22px; border:1px solid var(--blue); background:var(--blue); color:white; font:12px var(--body); cursor:pointer; }.about-cta span { transition:translate .2s; }.about-cta:hover span { translate:3px -2px; }.about-cta:hover { background:#173aa4; }
+.about-notes { max-width:790px; margin-left:auto; border-top:1px solid var(--ui-line); }
+.about-note { border-bottom:1px solid var(--ui-line); }.about-note>summary { padding:22px 0; font-size:15px; }
+.about-note .accordion-body { padding:0 36px 23px 0; }.about-note p { font:14px/1.8 var(--body); color:#697080; margin-top:14px; }.about-note a { color:var(--blue); text-decoration-color:#bdcafa; text-underline-offset:4px; }.about-note a:hover { text-decoration-color:var(--blue); }
+dialog { border:1px solid #d6dbe4; border-radius:12px; box-shadow:0 22px 65px #121b3b26; }dialog::backdrop { background:#111b3260; backdrop-filter:blur(3px); }
+#index-dialog { border-radius:12px; border-color:#d6dbe4; box-shadow:0 22px 65px #121b3b26; }.index-heading h2 { font-size:27px; }
+#geolocate { border-radius:7px; }
+.page-turner { border-color:var(--ui-line); }
+@media(max-width:1100px) and (min-width:651px) {
+ .roof-workbench { left:4%; top:54%; width:67%; }.radio-object { left:12%; top:36%; width:34%; }.live-scrap { left:76%; width:165px; }.roof-tuner { left:48%; top:35%; width:160px; }.roof-pigeon { left:81%; top:75%; width:60px; height:60px; }
+ .about-intro { gap:35px; }.about-art { height:230px; }
+}
+@media(max-width:650px) {
+ .tab-rail { padding:0 7px; gap:0; height:45px; }.tab-btn { padding:8px 6px; height:31px; font-size:9px; }.tab-rail.has-moving-ink::after { top:7px; bottom:7px; }
+ .pane-title,.board-heading .pane-title { font-size:35px; letter-spacing:-1.3px; }.pane-hdr { padding-block:25px 23px; }
+ .band-cards { gap:7px; }.band-card:nth-child(n) { padding:15px 8px; border-radius:8px; }.band-card strong { font-size:26px; }
+ .heatmap-panel { padding:16px; }.heat-filters { flex-wrap:wrap; }.panel-heading h2 { font-size:19px; }
+ .series-toggles { gap:6px; margin-bottom:18px; }.series-toggle { min-height:32px; padding:6px 8px; font-size:11px; gap:6px; }.series-dot { width:6px; height:6px; }.chart-container { height:280px; }
+ .roof-workbench { left:0; top:52%; width:96%; }.radio-object { left:6%; top:34%; width:59%; height:28%; }.live-scrap { left:70%; top:28%; width:105px; }.roof-tuner { left:8%; top:17%; width:190px; }.roof-tuner .tuner-top { flex-direction:row; align-items:center; }.roof-tuner .tuner-top>span { font-size:7px; }.roof-pigeon { left:78%; top:86%; width:50px; height:50px; }.zine-rooftops { left:0; width:100%; height:28%; bottom:0; }
+ .corner-tabs { gap:0; padding:3px; }.corner-tabs button { padding:8px 9px; font-size:10px; }.scene-controls { gap:7px; }
+ .about-edition { font-size:8px; }.about-intro { grid-template-columns:1fr; gap:20px; padding-bottom:30px; }.about-art { height:230px; max-width:420px; width:100%; }.about-copy h3 { font-size:30px; }.about-copy p { font-size:14px; }.about-cta { margin-top:18px; }.about-notes { margin:0; }.about-note>summary { padding:20px 0; font-size:14px; }.about-note p { font-size:13px; }.about-note .accordion-body { padding-right:12px; }
+}
+@media(max-height:650px) and (min-width:651px) {
+ .roof-workbench { top:49%; width:53%; left:8%; }.radio-object { top:31%; width:28%; }.roof-tuner { top:34%; left:46%; }.live-scrap { top:28%; }.roof-pigeon { top:75%; width:55px; height:55px; }
+}
+@media(prefers-reduced-motion:reduce) { .tab-rail.has-moving-ink::after,.about-cta span { transition:none; } }

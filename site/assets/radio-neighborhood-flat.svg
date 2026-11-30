@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><title>SignalScope hilltop radio club</title>
+<defs><g id="shrub" fill="#5a9668" stroke="#173457" stroke-width="4" stroke-linejoin="round"><path d="M0 45Q-20 17 3 12Q8-10 28 4Q50-9 57 17Q78 29 59 46Z"/></g><g id="window" fill="#a8d9e7" stroke="#173457" stroke-width="5"><path d="M0 0L50-2L49 50L1 51Z"/><path d="M25 0V50M0 25H49" fill="none"/></g></defs>
+<path fill="#9cd0eb" d="M0 0H1600V1000H0Z"/>
+<circle cx="1406" cy="189" r="50" fill="#ffe18a"/>
+<g fill="none" stroke="#ffe18a" stroke-width="5" stroke-linecap="round"><path d="M1405 116V101M1462 143L1473 133M1480 188H1495M1459 246L1471 259M1404 264V279M1349 245L1337 257M1331 186H1316M1350 133L1340 122"/></g>
+<path d="M260 759Q643 450 995 648Q1257 469 1620 705V1000H260Z" fill="#89b98d"/>
+<path d="M-20 1070Q405 593 858 790Q1046 556 1345 726Q1496 740 1630 878V1030Z" fill="#b5d38e" stroke="#173457" stroke-width="4"/>
+<path d="M1000 1000Q853 876 1022 776Q1157 701 1171 671" fill="none" stroke="#f5e1ac" stroke-width="58"/>
+<g stroke="#173457" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M1088 391L1095 179M1041 204L1150 198M1052 238L1136 232M1065 267L1126 262M1015 421L1095 179L1205 424" fill="none" stroke-width="5"/>
+ <path d="M976 476L1003 675L1264 677L1261 473Z" fill="#ffe6a2" stroke-width="6"/>
+ <path d="M1261 473L1302 491L1297 665L1264 677Z" fill="#e7be76" stroke-width="5"/>
+ <path d="M949 482L1101 355L1298 481L1262 498L1103 396L979 498Z" fill="#e98c7d" stroke-width="6"/>
+ <path d="M1101 355L1302 459L1298 481L1103 396Z" fill="#bd6d6d" stroke-width="4"/>
+ <path d="M999 457L1097 376M1069 421L1113 438M1123 403L1229 472" fill="none" stroke="#c5726c" stroke-width="3"/>
+ <use href="#window" x="1020" y="517"/><use href="#window" x="1187" y="520"/>
+ <path d="M1094 674L1089 558Q1112 542 1137 556L1143 674Z" fill="#729eb1" stroke-width="5"/><circle cx="1132" cy="613" r="3" fill="#ffe18a" stroke="none"/>
+ <path d="M1064 465L1165 464L1169 497L1063 500Z" fill="#fff6d7" stroke-width="3"/>
+ <path d="M1077 478H1153M1077 488H1133" fill="none" stroke-width="3"/>
+ <path d="M983 682H1275" fill="none" stroke-width="5"/>
+</g>
+<use href="#shrub" transform="translate(947 641)"/><use href="#shrub" transform="translate(1267 636) scale(.8)"/>
+<g stroke="#173457" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M597 762L751 762L756 872L600 873Z" fill="#efb4bd"/>
+ <path d="M578 768L664 684L772 765Z" fill="#648faa"/>
+ <path d="M648 873V801H692V873" fill="#ffe18a"/><use href="#window" transform="translate(710 797) scale(.52)"/>
+ <path d="M625 789L647 780M603 860L618 859" stroke="#c68696" stroke-width="3"/>
+ <path d="M790 885V832M773 811Q792 792 811 810V833H773Z" fill="#ffe18a"/>
+ <path d="M780 817L792 824L805 816" fill="none" stroke-width="3"/>
+ <path d="M1363 730L1516 733L1512 836L1367 837Z" fill="#c9c6e6"/>
+ <path d="M1348 734L1380 668L1529 687L1520 742Z" fill="#e7b97b"/>
+ <path d="M1397 836L1395 773L1434 774L1436 836Z" fill="#729eb1"/>
+ <use href="#window" transform="translate(1461 772) scale(.58)"/>
+ <path d="M1449 679L1453 577M1413 594L1490 591M1425 618L1477 615" fill="none" stroke-width="4"/>
+</g>
+<use href="#shrub" transform="translate(1495 811) scale(.7)"/><use href="#shrub" transform="translate(559 846) scale(.65)"/>
+<g fill="none" stroke="#698d60" stroke-width="3" stroke-linecap="round"><path d="M898 865l-3-9m9 10 3-9M1175 883l-3-9m9 10 3-9M478 938l-3-9m9 10 3-9M1440 943l-3-9m9 10 3-9"/></g>
+<g fill="#fff4c6"><circle cx="826" cy="914" r="4"/><circle cx="1318" cy="883" r="4"/><circle cx="1241" cy="788" r="4"/></g>
+<g stroke="#173457" stroke-width="3" stroke-linecap="round"><path d="M1212 648Q1231 668 1256 650" fill="none"/><path d="M1230 645Q1216 625 1233 621Q1251 621 1245 641L1256 648L1239 650Z" fill="#e9eee4"/><circle cx="1237" cy="628" r="2" fill="#173457" stroke="none"/></g>
+</svg>

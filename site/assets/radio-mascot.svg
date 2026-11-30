@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144" width="180" height="144"><title>SignalScope's little ham radio</title>
+<g stroke="#173457" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M48 121L42 135H56M135 121L142 135H128" fill="none" stroke-width="5"/>
+ <path d="M151 45L163 13" fill="none" stroke-width="4"/><circle cx="164" cy="10" r="4" fill="#ab3f61" stroke-width="2.5"/>
+ <path d="M45 45V34Q83 20 122 33V44" fill="none" stroke-width="5"/>
+ <path d="M18 82Q6 84 7 71" fill="none" stroke-width="4"/><path d="M6 71L3 68M8 71L12 65" fill="none" stroke-width="3"/>
+ <path d="M16 58Q16 45 30 44L143 42Q160 42 161 57L163 109Q164 124 148 125L32 127Q17 127 17 113Z" fill="#739fc9" stroke-width="4.5"/>
+ <path d="M25 59Q25 53 33 53L143 51Q152 51 153 61L155 108Q155 116 146 116L34 118Q25 118 25 109Z" fill="#426e94" stroke-width="2.5"/>
+ <path d="M33 60L105 58L106 78L33 80Z" fill="#fff0ad" stroke-width="2.5"/>
+ <text x="39" y="73" font-family="monospace" font-size="12" font-weight="700" fill="#173457" stroke="none">14.074</text>
+ <circle cx="130" cy="76" r="18" fill="#ffe18a" stroke-width="3"/><circle cx="130" cy="76" r="11" fill="#e9c976" stroke-width="1.7"/><path d="M130 76L138 66" fill="none" stroke-width="3"/>
+ <path d="M33 90H43M33 97H43M34 104H43" fill="none" stroke-width="2.5"/>
+ <g fill="#b1cddd" stroke-width="2"><circle cx="110" cy="106" r="4"/><circle cx="127" cy="106" r="4"/><circle cx="143" cy="106" r="4"/></g>
+ <path d="M151 113Q178 135 173 111Q170 101 174 92" fill="none" stroke-width="3"/>
+ <path d="M163 64Q163 59 169 59L173 60Q178 61 177 68L176 88Q176 94 169 94L165 93Q160 91 161 85Z" fill="#aac7d8" stroke-width="2.5"/><path d="M167 67H173M167 73H173M166 79H172" fill="none" stroke-width="2"/>
+</g>
+<g fill="#173457"><ellipse cx="59" cy="91" rx="5.2" ry="6.4"/><ellipse cx="86" cy="90" rx="5.2" ry="6.4"/></g>
+<g fill="#fffdf5"><circle cx="60" cy="88" r="1.8"/><circle cx="87" cy="87" r="1.8"/></g>
+<g fill="#f4b3bc"><ellipse cx="50" cy="99" rx="6" ry="3"/><ellipse cx="95" cy="98" rx="6" ry="3"/></g>
+<path d="M65 101Q73 110 82 100" fill="none" stroke="#fff4d7" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
