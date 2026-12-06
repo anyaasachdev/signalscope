@@ -1,1 +1,1 @@
-{"status":"collecting","reason":"At least seven complete days of collection are required.","trained_at":"2026-12-05T12:12:18.812913Z","minimum_days":7,"minimum_coverage":0.7}
+{"status":"collecting","reason":"At least 70% of half-hour windows need two successful collections.","trained_at":"2026-12-06T12:08:47.990586Z","minimum_days":7,"minimum_coverage":0.7}
