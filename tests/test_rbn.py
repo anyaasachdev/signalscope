@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from model.train_rbn import aggregate_archive,features
+from model.train_rbn import aggregate_archive,features,collect_complete_days
 
 class HistoricalModelTests(unittest.TestCase):
     def archive(self,path,na=True):
@@ -25,6 +25,16 @@ class HistoricalModelTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'day.zip';self.archive(path,na=False)
             with self.assertRaisesRegex(ValueError,'receiver coverage'):aggregate_archive(path,'2026-11-20')
+    def test_days_with_coverage_gaps_are_skipped_not_fatal(self):
+        from datetime import date
+        def loader(day):
+            if day=='2026-12-15':raise ValueError('North American receiver coverage is incomplete')
+            return {'date':day}
+        kept=collect_complete_days(date(2026,12,20),12,loader)
+        self.assertEqual(len(kept),12)
+        self.assertNotIn('2026-12-15',[d['date'] for d in kept])
+        self.assertEqual(kept[-1]['date'],'2026-12-20')
+        with self.assertRaisesRegex(ValueError,'complete days'):collect_complete_days(date(2026,12,20),12,lambda d:(_ for _ in ()).throw(ValueError('coverage gap')))
     def test_feature_count_and_weekend_are_consistent(self):
         saturday=datetime(2026,11,28,12,tzinfo=timezone.utc)
         self.assertEqual(len(features('20m',saturday)),59)

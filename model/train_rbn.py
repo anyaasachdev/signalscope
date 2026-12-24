@@ -116,10 +116,25 @@ def fit(daily,root=ROOT):
     print(json.dumps({k:result[k] for k in ['status','training_samples','test_samples','metrics','baseline_metrics','scanned_reports']},indent=2),flush=True)
     return result
 
+def collect_complete_days(end,count,loader,max_lookback=None):
+    """Walk back from end and keep the newest `count` days with full receiver coverage.
+    A day with a gap in North American coverage is skipped instead of stopping the run."""
+    max_lookback=max_lookback or count*2
+    kept=[]
+    for offset in range(max_lookback):
+        day=(end-timedelta(days=offset)).isoformat()
+        try:
+            kept.append(loader(day))
+        except ValueError as error:
+            if 'coverage' not in str(error):raise
+            print(f'{day}: skipped ({error})',flush=True)
+        if len(kept)==count:break
+    if len(kept)<count:raise ValueError(f'Only {len(kept)} complete days in the last {max_lookback} days')
+    return sorted(kept,key=lambda d:d['date'])
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--end',default=(datetime.now(timezone.utc).date()-timedelta(days=3)).isoformat());parser.add_argument('--days',type=int,default=12);args=parser.parse_args()
     if not 12<=args.days<=30:parser.error('Use 12..30 complete days')
     end=datetime.fromisoformat(args.end).date()
     if end>=datetime.now(timezone.utc).date():parser.error('Only completed past dates are accepted')
-    days=[(end-timedelta(days=i)).isoformat() for i in reversed(range(args.days))]
-    fit([download_day(day) for day in days])
+    fit(collect_complete_days(end,args.days,download_day))
