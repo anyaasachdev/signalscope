@@ -22,7 +22,7 @@ POTA park trips are separate from the decorative neighbourhood. Their destinatio
 
 ## Assets and provenance
 
-- `site/assets/radio-hill-town.png`: active generated home illustration. Original prompt: [ARTWORK_PROMPT.txt](ARTWORK_PROMPT.txt).
+- `site/assets/radio-hill-town.png`: active generated home illustration.
 - `site/assets/neighborhood-atlas.png`: active generated extension using the home artwork as its style reference. Implementation: [NEIGHBORHOOD.md](NEIGHBORHOOD.md).
 - `site/assets/radio-mascot.svg`: shared original code-native ham transceiver, face and microphone. Parachute is an inline SVG in index.html.
 - `site/assets/flat-cloud.svg`: original code-native animated cloud.
