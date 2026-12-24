@@ -8,3 +8,5 @@ body{background:#dcebf5}
 @media(max-width:1000px){
  body main,body .observation-bar,body .cond-strip,body .page-turner{margin-left:auto!important;margin-right:auto!important}
 }
+/* The floating park-trip radio is hidden; About > Features still opens the park trip. */
+#trip-launch{display:none!important}
