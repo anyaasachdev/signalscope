@@ -95,7 +95,7 @@ python -m unittest discover -s tests -v
 
 ## How I built it
 
-I built SignalScope with Claude Code as a coding partner. It helped me pick the stack, write and debug code, and set up the tests and GitHub Actions. The idea, the features and the design choices are mine, and I tested the site against live POTA activity as a listener.
+I wrote a lot of SignalScope myself and used Claude Code as a coding partner along the way. It helped me pick the stack, fix bugs, write parts of the code and set up the tests and GitHub Actions. The idea, the features and the design choices are mine, and I tested the site against live POTA activity as a listener.
 
 ## What I'd do next
 
