@@ -16,7 +16,7 @@ It maps live POTA spots around your station, shows space weather conditions, tra
 - UTC-hour band heatmap (24 h / 48 h / 7 days) with historical exploration
 - Contact board to pin spots, write notes and export them, stored locally
 - Replay mode to scrub through recorded live snapshots in IndexedDB
-- Illustrated neighborhood stops driven by real POTA spots
+- Park trips that visit stops built from real POTA spots
 - CW activity model trained on RBN archives
 
 ## Run locally
@@ -41,8 +41,8 @@ SignalScope/
   site/
     index.html
     style.css              # app layout
-    hilltown.css           # neighborhood visual system
-    world.css              # full-screen flat-world composition
+    hilltown.css           # shared page and card styles
+    map-first.css          # centered map-first layout
     app.js                 # interface, Leaflet, Chart.js, data loading
     core.js                # geography, Maidenhead, freshness, inference
     assets/

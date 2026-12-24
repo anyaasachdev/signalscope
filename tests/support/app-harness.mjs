@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
-const scene=fs.readFileSync(new URL('../../site/zine-scene.js',import.meta.url),'utf8').replace(/export /g,'');
 const board=fs.readFileSync(new URL('../../site/contact-board.js',import.meta.url),'utf8').replace(/export /g,'');
 const html=fs.readFileSync(new URL('../../site/index.html',import.meta.url),'utf8');
 const core=fs.readFileSync(new URL('../../site/core.js',import.meta.url),'utf8').replace(/export /g,'');
@@ -44,7 +43,6 @@ export async function harness({datasets,storage=new Map(),fail=[],noLibraries=fa
  class Chart{constructor(canvas,config){this.data=config.data;this.options=config.options;charts.push(this);}update(){}}
  const localStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)};
  const context=vm.createContext({crypto:webcrypto,Blob,document,window:noLibraries?{}:{L,Chart},L,Chart,URL,URLSearchParams,Date,console,localStorage,navigator:{geolocation:{getCurrentPosition(ok,error){if(geolocation==='success')ok({coords:{latitude:51.5,longitude:-.1}});else error({code:1});}}},matchMedia:()=>({matches:true}),setInterval(){},setTimeout(fn){timers.set(++timerId,fn);return timerId;},clearTimeout(id){timers.delete(id);},fetch:async url=>{requests.push(String(url));const name=String(url).match(/data\/(\w+)\.json/)?.[1];if(fail.includes(name))throw Error('simulated network failure');return {ok:true,json:async()=>structuredClone(name?datasets[name]:[{lat:'51.5',lon:'-.1',display_name:'London'}])};}});
- vm.runInContext(scene,context,{filename:'zine-scene.js'});
  vm.runInContext(board,context,{filename:'contact-board.js'});
  vm.runInContext(core+'\n'+app,context,{filename:'production-app.js'});await new Promise(setImmediate);
  return {document,L,charts,requests,storage,context,element:id=>document.getElementById(id),flush:async()=>{const pending=[...timers.values()];timers.clear();for(const fn of pending)fn();await new Promise(setImmediate);},reload:async()=>{await vm.runInContext('load()',context);}};

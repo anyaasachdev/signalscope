@@ -1,5 +1,5 @@
 import {BANDS,COLORS,BUCKETS,DEFAULT,geo,gridToCoords,coordsToGrid,status,segmentLine,probability,safeStation,destination,parseLatest,parseHistory,parseModel} from './core.js';
-const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v;
+const $=id=>document.getElementById(id),txt=(id,v)=>{const node=$(id);if(node)node.textContent=v;};
 const fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString():'N/A';
 const color=b=>COLORS[BANDS.indexOf(b)]||'#a4afbb';
 const age=t=>Math.max(0,Math.floor((Date.now()-Date.parse(t))/60000));
@@ -29,7 +29,7 @@ function initMap(){
 function togglePick(value){picking=value;$('pick-location').setAttribute('aria-pressed',value);txt('pick-location',value?'Click map to place station':'Set station on map');if(map)map.getContainer().style.cursor=value?'crosshair':'';}
 function updateStation(recenter=false){
  window.updateStationPhoto?.(station);
- txt('home-station-name',station.name);txt('home-grid',coordsToGrid(station.latitude,station.longitude)+' / EARTH');txt('hero-title',station.name);txt('hero-grid',coordsToGrid(station.latitude,station.longitude));txt('hero-coordinates',`${Math.abs(station.latitude).toFixed(3)}° ${station.latitude<0?'S':'N'} / ${Math.abs(station.longitude).toFixed(3)}° ${station.longitude<0?'W':'E'}`);
+ txt('hero-title',station.name);txt('hero-grid',coordsToGrid(station.latitude,station.longitude));txt('hero-coordinates',`${Math.abs(station.latitude).toFixed(3)}° ${station.latitude<0?'S':'N'} / ${Math.abs(station.longitude).toFixed(3)}° ${station.longitude<0?'W':'E'}`);
  txt('station-label',(station.callsign?station.callsign+' · ':'')+station.name+' ↗');txt('station-name',station.name);txt('station-coordinates',`${station.latitude.toFixed(4)}°, ${station.longitude.toFixed(4)}°`);txt('station-grid',coordsToGrid(station.latitude,station.longitude));
  if(!map)return;stationMarker.setLatLng([station.latitude,station.longitude]).bindPopup(el('strong',station.callsign||station.name));rings.clearLayers();
  document.querySelectorAll('.ring:checked').forEach(input=>{const km=Number(input.value);L.circle([station.latitude,station.longitude],{radius:km*1000,color:'#2a5219',weight:1.4,opacity:.45,fill:false,dashArray:'4 6',interactive:false}).addTo(rings);const ringLabel=destination(station,km);L.marker(ringLabel,{interactive:false,icon:L.divIcon({html:`<span style="color:#2a5219;font:9px monospace;white-space:nowrap">${km.toLocaleString()} km</span>`,className:'',iconSize:[70,12]})}).addTo(rings);});
@@ -88,9 +88,8 @@ function renderConditions(){
  const rows=withGeo(latest.spots).filter(s=>age(s.spotTime)<=120),counts=BANDS.map(b=>[b,rows.filter(s=>s.band===b).length]).sort((a,b)=>b[1]-a[1]);
  txt('metric-spots',latest.sources.pota?.last_success?rows.length:'N/A');txt('metric-bands',latest.sources.pota?.last_success?counts.filter(x=>x[1]).length:'N/A');txt('metric-top',counts[0]?.[1]?`${counts[0][0]} has the most observations`:'No active bands observed');txt('metric-flux',latest.solar_flux??'N/A');txt('metric-kp',latest.kp??'N/A');
  txt('flux-context',latest.solar_flux==null?'NOAA observation unavailable':latest.solar_flux>=120?'Elevated flux may support higher HF bands':'Higher bands may have less solar support');txt('kp-context',latest.kp==null?'NOAA observation unavailable':latest.kp>=5?'Disturbed · HF paths may be disrupted':latest.kp>=3?'Unsettled · path conditions vary':'Relatively calm geomagnetic activity');
- const recent=rows.slice().sort((a,b)=>Date.parse(b.spotTime)-Date.parse(a.spotTime))[0];txt('home-recent-call',recent?.activator||'N/A');txt('home-recent-detail',recent?`${recent.band} / ${recent.mode} / ${fmt(geo(station,recent).distance)} km away`:'no recent observations');$('home-recent').hidden=!hasLiveData||!recent;$('home-recent').disabled=!recent;
- const strips=$('home-band-strips');strips.replaceChildren(...counts.slice(0,5).filter(([,n])=>n).map(([b,n])=>{const row=el('span',undefined,'zine-band-row');row.append(el('span',b),el('strong',String(n)));return row;}));if(!strips.children.length)strips.append(el('span','awaiting fresh spots'));
- txt('home-archive-summary',`${history.spots.length.toLocaleString()} archived observations`);
+ const recent=rows.slice().sort((a,b)=>Date.parse(b.spotTime)-Date.parse(a.spotTime))[0];txt('home-recent-detail',recent?`${recent.band} / ${recent.mode} / ${fmt(geo(station,recent).distance)} km away`:'no recent observations');
+ 
  const health=status(latest.sources.pota);const initializing=refreshing&&!hasLiveData;txt('home-live-summary',initializing?'Loading live data':health==='Fresh'?(rows.length?`${rows.length} POTA spots · updated ${age(latest.sources.pota.last_success)}m ago`:'No recent POTA spots reported'):'Waiting for fresh observations');txt('live-status',initializing?'● LOADING':`● ${health==='Fresh'?'FRESH OBSERVATIONS':health.toUpperCase()}`);$('live-status').classList.toggle('stale',!initializing&&health!=='Fresh');txt('freshness',`POTA ${time(latest.sources.pota?.last_success)}`);
  const warnings=[];if(mapWarning)warnings.push(mapWarning);if(loadError)warnings.push(loadError);if(initializing)warnings.push('Loading live data…');else if(health!=='Fresh')warnings.push(`${health} POTA data. ${health==='Unavailable'?'Run the collector or enable GitHub Actions.':'Showing the last successful observations.'}`);if(heatSelection)warnings.push('Historical exploration is active; the map and list show the selected UTC hour.');announce(warnings.join(' '));
  const box=$('source-health');box.replaceChildren();for(const [key,name] of [['pota','POTA spots'],['solar_flux','NOAA flux'],['kp','NOAA Kp']]){const source=latest.sources[key];const row=el('div',undefined,'source-row');row.append(el('span',name),el('span',status(source)));box.append(row,el('div',`Success: ${time(source?.last_success)}`,'source-times'));if(source?.observed_at)box.append(el('div',`Observation: ${time(source.observed_at)}`,'source-times'));if(key==='pota'&&Number.isInteger(source?.received_count))box.append(el('div',`Feed: ${source.received_count} rows · ${source.accepted_count} unique · ${source.rejected_count} invalid · ${source.duplicate_count} duplicates`,'source-times'));}
@@ -216,20 +215,20 @@ $('location-query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('loca
 $('location-search').onclick=async()=>{const q=$('location-query').value.trim();if(q.length<3){txt('station-error','Enter at least three characters.');return;}if(geocodeBusy)return;geocodeBusy=true;$('location-search').disabled=true;
  try{let results=cache[q];if(!results){const wait=Math.max(0,1100-(Date.now()-lastGeocode));if(wait)await new Promise(r=>setTimeout(r,wait));lastGeocode=Date.now();const url=new URL('https://nominatim.openstreetmap.org/search');url.search=new URLSearchParams({q,format:'jsonv2',limit:'5'});const r=await fetch(url);if(!r.ok)throw Error('Search service unavailable');results=await r.json();if(!Array.isArray(results))throw Error('Unexpected search response');cache[q]=results;if(Object.keys(cache).length>30)delete cache[Object.keys(cache)[0]];save('signalscope.geocodes',cache);}
  $('location-results').replaceChildren();for(const item of results){const latitude=Number(item.lat),longitude=Number(item.lon);if(!safeStation({latitude,longitude}))continue;const b=el('button',item.display_name,'result-button');b.type='button';b.onclick=()=>{applyCoords({latitude,longitude,name:item.display_name});$('location-results').replaceChildren();};$('location-results').append(b);}txt('station-error',results.length?'':'No locations found. Try manual coordinates or a grid.');}catch{txt('station-error','Location search failed. Manual coordinates and grid entry still work.');}finally{geocodeBusy=false;$('location-search').disabled=false;}};
-const tabIds=['home','log','pinboard','bands','activity','guide','about'];
+const tabIds=['log','pinboard','bands','activity','guide','about'];
 const pageNames={home:'Rooftop',log:'Live signals',pinboard:'Contacts',bands:'Bands',activity:'Activity',guide:'Field guide',about:'About'};
-let currentView='home';
+let currentView='log';
 function switchTab(id){
- if(!tabIds.includes(id))id='home';if(id==='home')window.showRooftopCorner?.(0);currentView=id;document.body.dataset.view=id;
+ if(!tabIds.includes(id))id='log';currentView=id;document.body.dataset.view=id;
  const index=tabIds.indexOf(id);txt('view-title',`${String(index+1).padStart(2,'0')} / ${pageNames[id]}`);txt('prev-label',pageNames[tabIds[(index+tabIds.length-1)%tabIds.length]]);txt('next-label',pageNames[tabIds[(index+1)%tabIds.length]]);
- $('signal-view-switch').hidden=id!=='log';$('signal-filter-panel').hidden=id!=='log';$('conditions').hidden=id!=='log';$('observation-bar').hidden=id==='home';
+ $('signal-view-switch').hidden=id!=='log';$('signal-filter-panel').hidden=id!=='log';$('conditions').hidden=id!=='log';$('observation-bar').hidden=false;
  document.querySelectorAll('.tab-btn').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.setAttribute('tabindex',active?'0':'-1');});
  tabIds.forEach(tab=>{$('tab-'+tab).hidden=tab!==id;});$('main').dataset.view=id;$('map-panel').hidden=id!=='log';document.querySelector('.city-hero').hidden=true;$('main').scrollTop=0;$('tab-'+id).scrollTop=0;
  if(window.history?.replaceState)window.history.replaceState(null,'','#'+id);
  setTimeout(()=>{map?.invalidateSize();chart?.resize?.();},0);
 }
-document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>switchTab(btn.dataset.tab));btn.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const i=tabIds.indexOf(btn.dataset.tab),id=event.key==='Home'?'home':event.key==='End'?tabIds.at(-1):tabIds[(i+(event.key==='ArrowRight'?1:-1)+tabIds.length)%tabIds.length];switchTab(id);$('nav-'+id).focus();});});
-document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();switchTab('home');});
+document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>switchTab(btn.dataset.tab));btn.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const i=tabIds.indexOf(btn.dataset.tab),id=event.key==='Home'?tabIds[0]:event.key==='End'?tabIds.at(-1):tabIds[(i+(event.key==='ArrowRight'?1:-1)+tabIds.length)%tabIds.length];switchTab(id);$('nav-'+id).focus();});});
+document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();switchTab('log');});
 const turnPage=direction=>switchTab(tabIds[(tabIds.indexOf(currentView)+direction+tabIds.length)%tabIds.length]);
 document.querySelectorAll('[data-about-tab]').forEach(button=>button.onclick=()=>switchTab(button.dataset.aboutTab));
 document.querySelectorAll('[data-about-action]').forEach(button=>button.onclick=()=>{
@@ -239,17 +238,8 @@ document.querySelectorAll('[data-about-action]').forEach(button=>button.onclick=
  else if(action==='replay'){switchTab('log');setTimeout(()=>{$('replay-controls').open=true;$('replay-controls').querySelector('summary').focus();},0);}
 });
 $('about-live').onclick=()=>switchTab('log');
-$('view-prev').onclick=()=>turnPage(-1);$('view-next').onclick=()=>turnPage(1);$('home-enter').onclick=()=>{leaveReplayForLive();switchTab('log');};$('home-station').onclick=openStation;
-$('roof-live').onclick=()=>{switchTab('log');window.setSignalLayout?.('map');};$('roof-contacts').onclick=()=>switchTab('pinboard');$('roof-notebook').onclick=()=>window.showRooftopCorner?.(2,true);
-$('home-contacts').onclick=()=>switchTab('pinboard');$('home-guide').onclick=()=>switchTab('guide');$('home-bands').onclick=()=>switchTab('bands');$('home-activity').onclick=()=>switchTab('activity');
-const updateRoofBand=()=>{const band=BANDS[Number($('roof-band').value)]||'20m';txt('roof-band-label',band);txt('roof-band-open',`Open ${band} ↗`);$('roof-band').setAttribute('aria-valuetext',band);};
-$('roof-band').oninput=updateRoofBand;updateRoofBand();
-$('roof-band-open').onclick=()=>{$('filter-band').value=BANDS[Number($('roof-band').value)]||'20m';heatSelection=null;render();switchTab('log');};
-$('home-recent').onclick=()=>{leaveReplayForLive();const spot=latest.spots.filter(s=>age(s.spotTime)<=120).sort((a,b)=>Date.parse(b.spotTime)-Date.parse(a.spotTime))[0];$('reset').click();switchTab('log');if(spot)selectSpot({...spot,...geo(station,spot)});};
+$('view-prev').onclick=()=>turnPage(-1);$('view-next').onclick=()=>turnPage(1);
 $('workspace-index').onclick=()=>$('index-dialog').showModal();$('index-close').onclick=()=>$('index-dialog').close();tabIds.forEach(id=>{$('index-'+id).onclick=()=>{$('index-dialog').close();switchTab(id);};});
-document.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey||$('station-dialog').open||$('contact-dialog').open||$('index-dialog').open||document.querySelector('dialog[open]')||event.target?.closest?.('input,textarea,select,button,[contenteditable],a'))return;event.preventDefault();const direction=event.key==='ArrowRight'?1:-1;if(currentView==='home'&&window.turnRooftopCorner)window.turnRooftopCorner(direction);else turnPage(direction);});
-let motionPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function updateMotion(){ $('tab-home').classList.toggle('motion-paused',motionPaused);$('motion-toggle').setAttribute('aria-pressed',String(motionPaused));txt('motion-toggle',motionPaused?'resume motion':'pause motion'); }
-$('motion-toggle').onclick=()=>{motionPaused=!motionPaused;updateMotion();};updateMotion();
-switchTab(window.location?.hash?.slice(1)||'home');
+document.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey||$('station-dialog').open||$('contact-dialog').open||$('index-dialog').open||document.querySelector('dialog[open]')||event.target?.closest?.('input,textarea,select,button,[contenteditable],a'))return;event.preventDefault();const direction=event.key==='ArrowRight'?1:-1;turnPage(direction);});
+switchTab(window.location?.hash?.slice(1)||'log');
 function tick(){txt('utc-clock',new Date().toISOString().slice(11,19)+' UTC');}tick();setInterval(tick,1000);initMap();updateStation();load();setInterval(load,60000);

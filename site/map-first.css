@@ -1,0 +1,10 @@
+/* Map-first layout: no illustrated neighborhood, so the workspace is centered
+   and uses the full width instead of leaving room for scenery on the right. */
+body{background:#dcebf5}
+@media(min-width:1001px){
+ body main,body .observation-bar,body .cond-strip,body .page-turner{
+  width:calc(100% - 64px)!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important}
+}
+@media(max-width:1000px){
+ body main,body .observation-bar,body .cond-strip,body .page-turner{margin-left:auto!important;margin-right:auto!important}
+}

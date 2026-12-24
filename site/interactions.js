@@ -13,15 +13,7 @@ export function artworkRect(width,height,imageWidth,imageHeight,fit='contain'){
 }
 if(typeof document!=='undefined'){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
- const home=document.getElementById('tab-home');
- const illustration=document.getElementById('roof-illustration'),windows=document.querySelector('.roof-windows'),frame=document.querySelector('.cover-art-frame');
- function placeWindows(){
-  const rect=artworkRect(frame.clientWidth,frame.clientHeight,illustration.naturalWidth,illustration.naturalHeight,getComputedStyle(illustration).objectFit);
-  for(const [key,value] of Object.entries(rect))windows.style[key]=`${value}px`;
- }
- new ResizeObserver(placeWindows).observe(frame);illustration.addEventListener('load',placeWindows);placeWindows();
-
- const motion=()=>!reduced.matches&&!home.classList.contains('motion-paused')&&!document.hidden;
+ const motion=()=>!reduced.matches&&!document.hidden;
  const resets=new Set();
  document.querySelectorAll('[data-magnetic]').forEach(button=>{
   const s={x:0,y:0,vx:0,vy:0,tx:0,ty:0,raf:0};let rect;
@@ -57,10 +49,9 @@ if(typeof document!=='undefined'){
  function changedView(){
   underline();resetMotion();
   const view=document.body.dataset.view,pane=document.getElementById('tab-'+view);
-  if(view!=='home'&&motion()&&pane?.animate)pane.animate([{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:170,easing:'ease-out'});
+  if(motion()&&pane?.animate)pane.animate([{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:170,easing:'ease-out'});
  }
  new MutationObserver(changedView).observe(document.body,{attributes:true,attributeFilter:['data-view']});
- new MutationObserver(()=>{if(!motion())resetMotion();}).observe(home,{attributes:true,attributeFilter:['class']});
  window.addEventListener('resize',underline,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)resetMotion();});
  reduced.addEventListener('change',resetMotion);
  underline();

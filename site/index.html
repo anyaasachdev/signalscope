@@ -17,19 +17,18 @@
 <link rel="stylesheet" href="hilltown.css">
 <link rel="stylesheet" href="world.css?v=basic-world-3">
 <link rel="stylesheet" href="theme.css?v=scenery-18">
+<link rel="stylesheet" href="map-first.css?v=1">
 </head>
 <body>
-<div id="neighborhood-world" class="neighborhood-world" aria-hidden="true"><span class="world-edge edge-left"><span class="edge-strip"><img src="assets/radio-hill-town.png?v=original-three-houses" alt=""></span></span><span class="world-edge edge-right"><span class="edge-strip"><img src="assets/radio-hill-town.png?v=original-three-houses" alt=""></span></span><img src="assets/radio-hill-town.png?v=original-three-houses" alt="" draggable="false"><div id="neighborhood-atlas" class="neighborhood-atlas"></div><span class="world-wash"></span></div>
 
 <a class="skip" href="#main">Skip to content</a>
 <div id="notice" class="notice" role="status" hidden></div>
 
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="SignalScope home"><svg class="scope-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40M20 20l11-11"/><circle cx="26" cy="14" r="3" class="scope-dot"/></svg><img class="brand-mascot" src="assets/radio-mascot.svg?v=buddy-5" width="28" height="28" alt=""><span class="brand-name">SignalScope<span class="brand-subtitle">AMATEUR RADIO</span></span></a>
+  <a class="brand" href="#log" aria-label="SignalScope home"><svg class="scope-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40M20 20l11-11"/><circle cx="26" cy="14" r="3" class="scope-dot"/></svg><img class="brand-mascot" src="assets/radio-mascot.svg?v=buddy-5" width="28" height="28" alt=""><span class="brand-name">SignalScope<span class="brand-subtitle">AMATEUR RADIO</span></span></a>
   <div class="header-links header-right"><button id="workspace-index" class="index-button" aria-haspopup="dialog">index <span aria-hidden="true">↗</span></button><span id="utc-clock">N/A UTC</span><button id="station-open" class="oval-link">Set station</button><button id="refresh" class="refresh-btn" aria-label="Refresh live data"><span class="refresh-icon" aria-hidden="true">↻</span> <span class="refresh-label">Refresh</span></button></div>
 
 <nav class="tab-rail neighborhood-tabs" aria-label="Workspace" role="tablist">
-  <button class="tab-btn active" id="nav-home" role="tab" aria-controls="tab-home" data-tab="home" aria-selected="true" aria-label="Rooftop">Rooftop</button>
   <button class="tab-btn" id="nav-log" role="tab" aria-controls="tab-log" data-tab="log" aria-selected="false" aria-label="Live signals"><span class="nav-desktop">Live signals</span><span class="nav-mobile" aria-hidden="true">Signals</span></button>
   <button class="tab-btn" id="nav-pinboard" role="tab" aria-controls="tab-pinboard" data-tab="pinboard" aria-selected="false" aria-label="Contacts">Contacts</button>
   <button class="tab-btn" id="nav-bands" role="tab" aria-controls="tab-bands" data-tab="bands" aria-selected="false" aria-label="Bands">Bands</button>
@@ -65,42 +64,7 @@
   </div>
 </div>
 
-<aside id="neighborhood-stop" class="neighborhood-stop" aria-label="Current neighborhood stop" hidden><div class="stop-art" aria-hidden="true"></div><p id="neighborhood-place-label" role="status"></p></aside>
-<main id="main" data-view="home">
-<section id="tab-home" class="tab-pane zine-scene" role="tabpanel" aria-labelledby="nav-home">
- <div id="zine-viewport" class="rooftop-stage">
-  <div id="corner-radio" class="rooftop-corner cover-page" role="tabpanel" aria-labelledby="corner-tab-radio">
-   <header class="cover-heading rooftop-heading"><div><span class="folio-label">PARKS ON THE AIR</span><h1 class="cover-wordmark"><span class="sr-only">SignalScope</span><span class="bouncy-wordmark"><span style="--lean:-7deg;--lift:0px" aria-hidden="true">S</span><span style="--lean:3deg;--lift:-3px" aria-hidden="true">i</span><span style="--lean:-4deg;--lift:1px" aria-hidden="true">g</span><span style="--lean:5deg;--lift:-1px" aria-hidden="true">n</span><span style="--lean:-3deg;--lift:2px" aria-hidden="true">a</span><span style="--lean:0deg;--lift:0px" aria-hidden="true">l</span><span style="--lean:6deg;--lift:-2px" aria-hidden="true">S</span><span style="--lean:-5deg;--lift:1px" aria-hidden="true">c</span><span style="--lean:4deg;--lift:-1px" aria-hidden="true">o</span><span style="--lean:-3deg;--lift:2px" aria-hidden="true">p</span><span style="--lean:5deg;--lift:0px" aria-hidden="true">e</span></span></h1></div><p class="cover-intro"><strong>See who’s on the air.</strong> Find amateur radio operators in parks around the world. Keep a log of who you reach.</p></header>
-   <div class="cover-art-frame">
-    <div class="cover-art"><img id="roof-illustration" src="assets/radio-hill-town.png?v=original-three-houses" width="1536" height="1024" alt="Three colorful radio houses with thick navy outlines on green hills" draggable="false"></div>
-    <div class="roof-windows" role="group" aria-label="Explore the radio neighborhood"><div class="hill-cloud cloud-one" aria-hidden="true"></div><div class="hill-cloud cloud-two" aria-hidden="true"></div>
-     <button id="roof-live" class="roof-window window-live" aria-label="Live map"><span class="window-label">Live map <span aria-hidden="true">↗</span></span></button>
-     <button id="roof-contacts" class="roof-window window-contacts" aria-label="Contact log"><span class="window-label">Contact log <span aria-hidden="true">↗</span></span></button>
-     <button id="roof-notebook" class="roof-window window-notebook" aria-label="Bands and field guide"><span class="window-label">Bands &amp; guide <span aria-hidden="true">↗</span></span></button>
-     <svg class="antenna-waves" viewBox="0 0 130 75" aria-hidden="true"><path d="M45 39Q65 21 85 39"/><path d="M29 25Q65 -6 101 25"/><path d="M12 11Q65 -33 118 11"/></svg>
-    </div>
-   </div>
-   <div class="cover-bottom"><button id="home-recent" class="recent-line" aria-label="Open the latest spotted signal"><span class="folio-label">LATEST SIGNAL</span><strong id="home-recent-call">N/A</strong><span id="home-recent-detail">Loading live data</span><span class="recent-open">View signal ↗</span></button><button id="home-enter" class="cover-cta">Find a signal <span aria-hidden="true">↗</span></button></div>
-  </div>
-  <div id="corner-contacts" class="rooftop-corner cover-page" role="tabpanel" aria-labelledby="corner-tab-contacts" hidden>
-   <header class="cover-heading"><span class="folio-label">02 / FROM YOUR STATION</span><h2>People &amp; places</h2></header>
-   <div class="places-grid">
-    <button id="home-contacts" class="contact-cover" aria-label="Open your contact collection"><span class="folio-label">QSL / CONTACTS</span><strong id="home-contact-call">YOUR CALL GOES HERE</strong><span id="home-contact-summary">no contacts pinned yet</span><span class="cover-link">Contact board ↗</span><span class="postage" aria-hidden="true">73</span></button>
-    <figure class="station-cover"><button id="home-station" class="station-photo-button" aria-label="Change your station location"><img id="home-city-photo" alt="" hidden draggable="false"><span class="photo-fallback">Set your station ⌖</span></button><figcaption><div><strong id="home-station-name">Troy, New York</strong><span id="home-grid">FN32dr</span></div><span id="home-photo-caption" class="sr-only">Finding a local view</span><a id="home-photo-credit" target="_blank" rel="noopener noreferrer" hidden></a></figcaption></figure>
-   </div>
-  </div>
-  <div id="corner-notes" class="rooftop-corner cover-page" role="tabpanel" aria-labelledby="corner-tab-notes" hidden>
-   <header class="cover-heading"><span class="folio-label">03 / THE NOTEBOOK</span><h2>Operating notes</h2></header>
-   <div class="notes-grid">
-    <button id="home-guide" class="note-cover guide-cover" aria-label="Open the field guide"><span class="folio-label">01 / GUIDE</span><img src="assets/radio-mascot.svg?v=buddy-5" width="1536" height="1024" alt=""><strong>Field guide</strong><span class="cover-link">Open ↗</span></button>
-    <div class="note-cover band-cover"><button id="home-bands" class="note-link" aria-label="Explore live band activity"><span class="folio-label">02 / FREQUENCIES</span><strong>Band notes</strong><span id="home-band-strips" class="zine-band-strips"></span><span class="cover-link">All bands ↗</span></button><div class="roof-tuner"><label class="tuner-top" for="roof-band"><span>QUICK TUNE</span><output id="roof-band-label" for="roof-band">20m</output></label><input id="roof-band" type="range" min="0" max="11" value="5" step="1" aria-label="Tune a band" aria-valuetext="20m"><button id="roof-band-open">Open 20m ↗</button></div></div>
-    <button id="home-activity" class="note-cover archive-cover" aria-label="Explore the activity archive"><span class="folio-label">03 / HISTORY</span><span class="archive-mark" aria-hidden="true">48<span>hours</span></span><strong>Activity</strong><span id="home-archive-summary">Loading collection history</span><span class="cover-link">Open ↗</span></button>
-   </div>
-  </div>
- </div>
- <div class="rooftop-bottom"><span id="home-live-summary" class="scene-live-status" role="status">Loading live data</span><button id="motion-toggle" aria-pressed="false">pause motion</button></div>
- <nav class="scene-controls" aria-label="Rooftop scenes"><button id="scene-left" aria-label="Previous rooftop scene">←</button><div class="corner-tabs" role="tablist" aria-label="Rooftop corners"><button id="corner-tab-radio" role="tab" aria-selected="true" aria-controls="corner-radio">Rooftop</button><button id="corner-tab-contacts" role="tab" aria-selected="false" aria-controls="corner-contacts">People &amp; places</button><button id="corner-tab-notes" role="tab" aria-selected="false" aria-controls="corner-notes">Notebook</button></div><button id="scene-right" aria-label="Next rooftop scene">→</button><span id="scene-hint" class="sr-only" aria-live="polite">1 of 3: Rooftop</span></nav>
-</section>
+<main id="main" data-view="log">
 <section class="city-hero" aria-labelledby="hero-title">
   <img id="city-photo" class="city-photo" alt="" fetchpriority="high" hidden>
   <div class="hero-shade"></div>
@@ -334,7 +298,7 @@
  <nav class="about-jump-nav" role="tablist" aria-label="About sections"><button id="about-tab-overview" role="tab" aria-controls="about-panel-overview" aria-selected="true" tabindex="0" data-about-section="overview">Overview</button><button id="about-tab-features" role="tab" aria-controls="about-panel-features" aria-selected="false" tabindex="-1" data-about-section="features">Features</button><button id="about-tab-engineering" role="tab" aria-controls="about-panel-engineering" aria-selected="false" tabindex="-1" data-about-section="engineering">Engineering</button><button id="about-tab-data" role="tab" aria-controls="about-panel-data" aria-selected="false" tabindex="-1" data-about-section="data">Data &amp; privacy</button></nav>
 <div id="about-panel-overview" class="about-panel" role="tabpanel" aria-labelledby="about-tab-overview"> <p class="about-byline">Built by <a href="https://github.com/anyaasachdev" target="_blank" rel="noopener noreferrer">Anyaa Sachdev</a> (KE2JDL) · <a href="https://github.com/anyaasachdev/signalscope" target="_blank" rel="noopener noreferrer">source on GitHub</a></p><div class="about-intro"><figure class="about-art"><img class="about-radio" src="assets/radio-mascot.svg?v=buddy-5" alt="Smiling blue ham radio with a microphone and tuning knob"><figcaption>73! <span>That’s radio for best regards.</span></figcaption></figure><div class="about-copy"><h3>A map for listening in on Parks on the Air.</h3><p>Parks on the Air brings amateur radio into parks and public lands. Its live spots report who is on the air, from which park, and on which frequency.</p><p>SignalScope turns those reports into a place to explore: find an operator, see their distance and bearing from you, follow the bands, and keep track of what catches your attention.</p><button id="about-live" class="about-cta">Explore live signals</button></div></div>
  <section class="about-section" aria-labelledby="about-why"><h3 id="about-why">Why I built this</h3><p>I got my license and found transmitting intimidating. So I spent a lot of time listening instead, checking who was on the air, finding parks on the map, learning the bands by watching them. SignalScope came out of wanting a better way to do that.</p><div class="about-audiences"><div><h4>For park hunters</h4><p>Narrow the feed to bands, modes, distances and spot ages that matter to your station. Check the bearing, save a callsign you want to reach, and mark the contact when you’ve made it.</p></div><div><h4>For listeners and observers</h4><p>Browse without transmitting or creating an account. Pick a location, watch activity move between parks, learn the bands, and replay a session you recorded.</p></div></div></section>
- <section class="about-section" aria-labelledby="about-place"><h3 id="about-place">Where SignalScope fits</h3><p>POTA already has a strong tool community. <a href="https://docs.potacat.com/" target="_blank" rel="noopener noreferrer">POTACAT</a> combines spotting and radio-operation tools, <a href="https://polo.ham2k.com/" target="_blank" rel="noopener noreferrer">Ham2K PoLo</a> focuses on portable logging, and <a href="https://w0arr.com/pota-stats/" target="_blank" rel="noopener noreferrer">W0ARR’s statistics</a> explore activity across the program.</p><p>SignalScope’s focus is a browser workspace for exploring a session: station-relative live data, a personal contact board, saved replay and an inspectable historical model, connected through an illustrated neighborhood. You can use it to hunt a park or simply get to know what’s happening.</p></section>
+ <section class="about-section" aria-labelledby="about-place"><h3 id="about-place">Where SignalScope fits</h3><p>POTA already has a strong tool community. <a href="https://docs.potacat.com/" target="_blank" rel="noopener noreferrer">POTACAT</a> combines spotting and radio-operation tools, <a href="https://polo.ham2k.com/" target="_blank" rel="noopener noreferrer">Ham2K PoLo</a> focuses on portable logging, and <a href="https://w0arr.com/pota-stats/" target="_blank" rel="noopener noreferrer">W0ARR’s statistics</a> explore activity across the program.</p><p>SignalScope’s focus is a browser workspace for exploring a session: station-relative live data, a personal contact board, saved replay and an inspectable historical model, all built around one live map. You can use it to hunt a park or simply get to know what’s happening.</p></section>
 </div>
 <div id="about-panel-features" class="about-panel" role="tabpanel" aria-labelledby="about-tab-features" hidden> <section class="about-section" aria-labelledby="about-features"><h3 id="about-features">What you can do here</h3><dl class="about-features">
   <div><dt><button data-about-action="station">Set your station</button></dt><dd>Use a city, coordinates, a Maidenhead grid or device location. Distances, bearings and range rings start there. A credited Wikimedia photo gives your station a local view.</dd></div>
@@ -344,7 +308,7 @@
   <div><dt><button data-about-tab="bands">Band notes</button></dt><dd>Compare observed activity across bands, reported signal-to-noise ratios and distance ranges. Use the UTC heatmap to open an observed band/hour in Live signals. Unmeasured hours stay marked as missing.</dd></div>
   <div><dt><button data-about-tab="activity">Activity over time</button></dt><dd>Compare the total and individual bands through collected history. Turn series on and off and change the time display. Missing collection windows stay as gaps.</dd></div>
   <div><dt><button data-about-tab="guide">Field guide</button></dt><dd>See an activity-based band suggestion for your distance range, NOAA solar flux and Kp, and a historical CW model with its evaluation. Inspect collected archive records and source health.</dd></div>
-  <div><dt><button data-about-action="trip">Take the radio out</button></dt><dd>Visit illustrated stops populated by real POTA parks. Their callsigns and band signs update with the live feed. Save a contact or open that park on the map.</dd></div>
+  <div><dt><button data-about-action="trip">Take the radio out</button></dt><dd>Visit stops built from real POTA parks. Their callsigns and band signs update with the live feed. Save a contact or open that park on the map.</dd></div>
  </dl></section>
 </div>
 <div id="about-panel-engineering" class="about-panel" role="tabpanel" aria-labelledby="about-tab-engineering" hidden> <section class="about-section about-engineering" aria-labelledby="about-built"><h3 id="about-built">How it’s built</h3><ol class="engineering-list">
@@ -352,7 +316,7 @@
   <li><h4>One set of filters, two matching views</h4><p>The map and list share the same filtered observations. Great-circle distance and bearing are computed from the selected station. The interface handles missing coordinates, grouped map markers, range rings and paths that cross the international date line.</p></li>
   <li><h4>History you can query and replay</h4><p>The collector writes observations and collection coverage separately. A Python service indexes the archive in SQLite, with parameterized filters and cursor-based pagination. Browser recordings use IndexedDB, atomic writes and bounded retention. A selected replay frame stays fixed while fresh live data continues arriving.</p></li>
   <li><h4>Historical CW model</h4><p>The CW model learns band and UTC-time patterns from historical Reverse Beacon Network archives. Repeated reports of the same callsign are counted once per band/window. Receiver-coverage checks come before activity labels. Training, model selection and the evaluation period are separated chronologically.</p></li>
-  <li><h4>Navigation and interface</h4><p>Routes reveal different illustrated areas while controls stay in place. Artwork keeps its proportions, and house hit areas follow the image’s fitted rectangle. Keyboard navigation, native dialogs, phone layouts and reduced motion are part of the interaction system.</p></li>
+  <li><h4>Navigation and interface</h4><p>Each page swaps in place while the header, filters and controls stay put. Keyboard navigation, native dialogs, phone layouts and reduced motion are part of the interaction system.</p></li>
  </ol><div class="about-evidence" aria-label="Historical model evidence"><div><strong id="about-model-reports">Not loaded</strong><span>archive reports processed</span></div><div><strong id="about-model-days">Not loaded</strong><span>complete archive days</span></div><div><strong id="about-model-test">Not loaded</strong><span>untouched evaluation rows</span></div></div><p id="about-model-result" class="about-evidence-note">Model evaluation loads from the exported training artifact.</p><p>These are aggregated CW reporting patterns across North American receivers, not predictions for your station or path.</p></section>
 </div>
 <div id="about-panel-data" class="about-panel" role="tabpanel" aria-labelledby="about-tab-data" hidden> <div id="about-data-notes" class="about-notes">
@@ -360,7 +324,7 @@
   <details class="about-note"><summary>Where does the data come from?</summary><div class="accordion-body"><p><a href="https://pota.app/" target="_blank" rel="noopener noreferrer">Parks on the Air</a> supplies activation spots. Solar flux and Kp come from <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA Space Weather Prediction Center</a>. The live feed refreshes every minute; Field guide lists each source’s last successful update.</p><p>Historical CW model data comes from the <a href="https://www.reversebeacon.net/raw_data/" target="_blank" rel="noopener noreferrer">Reverse Beacon Network archive</a>. The map uses OpenStreetMap and Leaflet. Station photos come from Wikipedia and Wikimedia Commons, with attribution beside each photo.</p></div></details>
   <details class="about-note"><summary>What is saved?</summary><div class="accordion-body"><p>Your station and contact cards stay in this browser’s local storage. Replay recordings use IndexedDB on this device and keep the newest 120 snapshots. Recording runs while this page is open. Export contacts or recordings before clearing browser data or moving to another device.</p><p>City search uses Nominatim. Station coordinates are used for distances and to find a nearby Wikimedia photograph. Device location is requested only when you choose it.</p></div></details>
   <details class="about-note"><summary>About this project</summary><div class="accordion-body"><p>SignalScope is built by <a href="https://github.com/anyaasachdev" target="_blank" rel="noopener noreferrer">Anyaa Sachdev</a> (KE2JDL). <a href="https://github.com/anyaasachdev/signalscope" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.</p></div></details>
-  <details class="about-note"><summary>Design &amp; credits</summary><div class="accordion-body"><p>The original three-house scene and the extended neighborhood atlas are generated illustrations made for this project. The transceiver, microphone, parachute, clouds and animation are custom SVG/CSS assets. The reference artwork is not included in the site.</p><p>The SignalScope wordmark uses Baloo 2 with custom letter placement. Schoolbell is used for selected headings and signs, Nunito for the working interface, and monospaced type for radio data. <a href="licenses/nunito-OFL.txt" target="_blank" rel="noopener noreferrer">Nunito license</a>. <a href="licenses/schoolbell-LICENSE.txt" target="_blank" rel="noopener noreferrer">Schoolbell license</a> · <a href="licenses/baloo2-OFL.txt" target="_blank" rel="noopener noreferrer">Baloo 2 license</a>.</p></div></details>
+  <details class="about-note"><summary>Design &amp; credits</summary><div class="accordion-body"><p>The transceiver, microphone, parachute, clouds and animation are custom SVG and CSS.</p><p>The SignalScope wordmark uses Baloo 2 with custom letter placement. Schoolbell is used for selected headings and signs, Nunito for the working interface, and monospaced type for radio data. <a href="licenses/nunito-OFL.txt" target="_blank" rel="noopener noreferrer">Nunito license</a>. <a href="licenses/schoolbell-LICENSE.txt" target="_blank" rel="noopener noreferrer">Schoolbell license</a> · <a href="licenses/baloo2-OFL.txt" target="_blank" rel="noopener noreferrer">Baloo 2 license</a>.</p></div></details>
  </div></div>
 
 </section>
@@ -370,7 +334,7 @@
  <div class="page-position"><span id="view-title" aria-live="polite">01 / Home</span><span class="keyboard-hint">← → switch pages</span></div>
  <button id="view-next" class="page-arrow" aria-label="Next page"><span id="next-label">Live signals</span><span class="arrow-glyph" aria-hidden="true">→</span></button>
 </nav>
-<dialog id="index-dialog" aria-labelledby="index-title"><div class="index-heading"><h2 id="index-title">where to?</h2><button id="index-close" aria-label="Close index">×</button></div><nav aria-label="Workspace index"><button id="index-home">01 / the rooftop</button><button id="index-log">02 / live signals</button><button id="index-pinboard">03 / your contacts</button><button id="index-bands">04 / band notes</button><button id="index-activity">05 / the collected log</button><button id="index-guide">06 / field guide</button><button id="index-about">07 / about</button></nav></dialog>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="index-heading"><h2 id="index-title">where to?</h2><button id="index-close" aria-label="Close index">×</button></div><nav aria-label="Workspace index"><button id="index-log">02 / live signals</button><button id="index-pinboard">03 / your contacts</button><button id="index-bands">04 / band notes</button><button id="index-activity">05 / the collected log</button><button id="index-guide">06 / field guide</button><button id="index-about">07 / about</button></nav></dialog>
 <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
 <form id="contact-form">
  <div class="dialog-heading"><div><span class="cond-eye">CONTACT CARD</span><h2 id="contact-dialog-title">Save a contact</h2></div><button id="contact-close" type="button" aria-label="Close contact card">✕</button></div>
@@ -435,8 +399,7 @@
  <header class="trip-header"><span>SignalScope / out in the parks</span><button id="trip-close" autofocus aria-label="Return from park trip">Back to the desk ✕</button></header>
  <div class="trip-layout">
   <section id="trip-scene" class="trip-scene" data-terrain="meadow" data-broadcast="off" aria-label="An illustrated radio stop">
-   <div class="trip-neighbour-art" aria-hidden="true"></div>
-   <div class="trip-art-caption">Illustrated scenery · live POTA details</div>
+   <div class="trip-art-caption">Live POTA details</div>
    <button id="trip-radio" class="trip-radio" aria-label="Open the radio to see callsigns"><img src="assets/radio-mascot.svg?v=buddy-5" width="120" height="120" alt="Blue ham-radio transceiver"><span>Who's here?</span></button>
    <div id="trip-band-flags" class="trip-band-flags" aria-label="Bands at this stop"></div>
   </section>
@@ -450,15 +413,14 @@
 <script type="module" src="city-photo.js"></script>
 <script type="module" src="contact-board.js"></script>
 <script type="module" src="live-feed.js"></script>
-<script type="module" src="zine-scene.js?v=flat-world-3"></script>
 <script type="module" src="replay.js?v=replay-5"></script>
 <script type="module" src="park-trip.js?v=2"></script>
 <script type="module" src="rbn-model.js?v=evidence-3"></script>
 <script type="module" src="archive-ui.js?v=2"></script>
 <script type="module" src="app.js?v=about-sections-16"></script>
-<script type="module" src="interactions.js?v=flat-world-3"></script>
+<script type="module" src="interactions.js?v=map-first-1"></script>
 <script type="module" src="about-sections.js?v=1"></script>
-<script type="module" src="neighborhood.js?v=scenery-11"></script>
+<script type="module" src="layout.js?v=1"></script>
 <script type="module" src="ui-components.js?v=content-only-2"></script>
 </body>
 </html>

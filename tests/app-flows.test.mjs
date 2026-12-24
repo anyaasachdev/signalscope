@@ -76,7 +76,7 @@ test('replay map and list use capture-time age, survive live refresh, and return
  assert.equal(h.L.groups[0].layers.length,1);assert.equal(h.element('replay-active').hidden,false);
  assert.equal(h.element('log-title-text').textContent,'Recorded signals');
  data.latest.spots[0].activator='LATEST';await h.reload();assert.match(rows(h)[0].textContent,/RECORDED/);
- await h.element('home-enter').click();assert.equal(h.context.window.signalReplayFrame,null);
+ await h.context.window.openParkOnMap(data.latest.spots[0].reference);assert.equal(h.context.window.signalReplayFrame,null);
  assert.equal(h.element('replay-active').hidden,true);assert.equal(h.element('log-title-text').textContent,'Live signals');
  assert.ok(rows(h).some(r=>r.textContent.includes('LATEST')));
 });

@@ -1,4 +1,4 @@
-/* Original SignalScope hill-town interface. House art: assets/radio-hill-town.png.
+/* Original SignalScope hill-town interface. 
    Baloo 2 is licensed under OFL, see licenses/baloo2-OFL.txt. */
 @font-face{font-family:Baloo;src:url('assets/baloo2-variable.ttf') format('truetype');font-style:normal;font-weight:400 800;font-display:swap}
 :root{--bg:#fffaf0;--paper:#fffdf8;--ink:#173457;--ink-2:#475b6d;--ink-3:#607183;--blue:#245b94;--accent:#ab3f61;--rule:#dbe3e3;--border:#c5d4dc;--body:Arial,Helvetica,sans-serif;--serif:Baloo,'Arial Rounded MT Bold',sans-serif;--page:1280px;--grass:#78bd45;--butter:#ffe18a;--rose:#f3bdc9;--sky:#e6f5ff}

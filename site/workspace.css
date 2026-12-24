@@ -5,7 +5,7 @@ button,input,select,textarea { font-family:var(--body); }
 button { text-transform:none; letter-spacing:0; }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .site-header { min-height:70px; padding:14px 32px; border-bottom:1px solid #202020; }
-.brand { gap:10px; }.brand::before { content:''; width:48px; height:38px; background:url('assets/zine-radio.png') center/contain no-repeat; transform:rotate(-8deg); flex-shrink:0; }.brand .scope-mark { display:none; }
+.brand { gap:10px; }.brand::before { content:''; width:48px; height:38px; background:url('assets/radio-mascot.svg?v=buddy-5') center/contain no-repeat; transform:rotate(-8deg); flex-shrink:0; }.brand .scope-mark { display:none; }
 .brand-name { font:800 25px/.95 var(--body); letter-spacing:-1.1px; color:#202020; }
 .brand-subtitle { font:9px var(--mono); color:#666; letter-spacing:0; margin-top:7px; }
 .header-links { gap:22px; }.header-right>span { font:10px var(--mono); }
