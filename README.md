@@ -93,6 +93,10 @@ python -m unittest discover -s tests -v
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) + Leaflet: map tiles
 - [Nominatim](https://nominatim.org): location search
 
+## How I built it
+
+I built SignalScope with Claude Code as a coding partner. It helped me pick the stack, write and debug code, and set up the tests and GitHub Actions. The idea, the features and the design choices are mine, and I tested the site against live POTA activity as a listener.
+
 ## What I'd do next
 
 The replay feature records snapshots in IndexedDB while the page is open, but there's no way to export or share a recording yet. I'd also like to add propagation path overlays using ionospheric models, and eventually a mobile-first view that just shows "is anyone on the air right now near me."
